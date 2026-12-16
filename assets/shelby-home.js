@@ -92,6 +92,26 @@
     storySteps.forEach((step) => storyObserver.observe(step));
   }
 
+  const topLine = document.querySelector('.topline, .shelby-topline');
+  if (topLine && !topLine.querySelector('a[data-price-match-link]')) {
+    const separator = document.createElement('span');
+    separator.setAttribute('aria-hidden', 'true');
+    separator.textContent = ' · ';
+    const offerLink = document.createElement('a');
+    offerLink.href = '/price-match-guarantee.html';
+    offerLink.dataset.priceMatchLink = 'true';
+    offerLink.textContent = 'Price match guarantee: 5% off eligible quotes';
+    topLine.append(separator, offerLink);
+  }
+
+  const priceMatchFooter = document.querySelector('footer .footer-links');
+  if (priceMatchFooter && !priceMatchFooter.querySelector('a[href="/price-match-guarantee.html"]')) {
+    const offerLink = document.createElement('a');
+    offerLink.href = '/price-match-guarantee.html';
+    offerLink.textContent = 'Price match guarantee: 5% off eligible quotes';
+    priceMatchFooter.appendChild(offerLink);
+  }
+
   const footerLinks = document.querySelector('.footer-links');
   if (footerLinks && !footerLinks.querySelector('a[href="/image-credits.html"]')) {
     const creditLink = document.createElement('a');
