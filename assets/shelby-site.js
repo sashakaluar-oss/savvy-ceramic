@@ -37,6 +37,18 @@
     priceMatchFooter.appendChild(offerLink);
   }
 
+  if (!priceMatchFooter) {
+    const simpleFooter = document.querySelector('footer.site-footer .wrap');
+    if (simpleFooter && !simpleFooter.querySelector('a[href="/price-match-guarantee.html"]')) {
+      const offerLine = document.createElement('p');
+      const offerLink = document.createElement('a');
+      offerLink.href = '/price-match-guarantee.html';
+      offerLink.textContent = 'Price match guarantee: 5% off eligible quotes';
+      offerLine.appendChild(offerLink);
+      simpleFooter.appendChild(offerLine);
+    }
+  }
+
   const footerLinks = document.querySelector('.shelby-footer .footer-links');
   if (footerLinks && !footerLinks.querySelector('a[href="/image-credits.html"]')) {
     const creditLink = document.createElement('a');
